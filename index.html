@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <title>Finvasoft - Dashboard</title>
+</head>
+
+<style>
+  * {
+    font-family: "Tiro Bangla", serif;
+  }
+
+  :root {
+    --primary-color: #cee5ad;
+    --primary-color2: #f4f9f2;
+    --secondary-color: #91298a;
+  }
+
+  .hover-bg:hover {
+    background-color: var(--primary-color);
+  }
+</style>
+
+<body>
+
+  <!-- Header -->
+  <div class="d-flex align-items-center px-3" style="background-color: var(--primary-color);">
+    <div class="w-25">
+      <img src="./finvasoft-logo.png" class="img-fluid" alt="">
+    </div>
+    <div class="w-75 text-end">
+      <p class="text-success m-0">Welcome Admin</p>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Sidebar -->
+      <div class="col-md-2 vh-100 pt-3" style="background-color: var(--primary-color);">
+        <ul class="nav flex-column">
+
+          <li class="nav-item">
+            <a class="nav-link text-dark hover-bg rounded" href="./doctorInfo.html">Doctor Info</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark hover-bg rounded" href="./prescription.html">Add Prescription</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark hover-bg rounded" href="./index.html">All Report</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link text-dark hover-bg rounded" href="./hospitalInfo.html">Hospital Info</a>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-10">
+
+        <form class="mt-4 mx-auto bg-white p-4 rounded shadow" style="max-width: 900px;">
+
+          <!-- Patient Info -->
+          <div class="mb-4">
+            <h5 class="fw-semibold mb-3">Patient Information</h5>
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <input class="form-control hover-bg" placeholder="Patient Name">
+              </div>
+              <div class="col-md-4">
+                <input class="form-control hover-bg" placeholder="Age">
+              </div>
+              <div class="col-md-4">
+                <input type="date" class="form-control hover-bg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Prescription -->
+          <div class="mb-4">
+            <h5 class="fw-semibold mb-3">Prescription (English Only)</h5>
+
+            <div id="medicineList" class="d-flex flex-column gap-3">
+
+              <div class="row g-2">
+                <div class="col-md-3">
+                  <input class="form-control hover-bg" placeholder="Medicine Name">
+                </div>
+                <div class="col-md-3">
+                  <input class="form-control hover-bg" placeholder="Dose (1+1+1)">
+                </div>
+                <div class="col-md-3">
+                  <input class="form-control hover-bg" placeholder="Instruction">
+                </div>
+                <div class="col-md-3">
+                  <input class="form-control hover-bg" placeholder="Duration">
+                </div>
+              </div>
+
+            </div>
+
+            <button type="button" onclick="addMedicine()" class="btn btn-success mt-3">
+              + Add Medicine
+            </button>
+          </div>
+
+          <!-- Submit -->
+          <div class="text-center">
+            <button class="btn text-white px-4" style="background-color: var(--secondary-color);">
+              Submit
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function addMedicine() {
+      const div = document.createElement("div");
+      div.className = "row g-2";
+      div.innerHTML = `
+        <div class="col-md-3">
+          <input class="form-control hover-bg" placeholder="Medicine Name">
+        </div>
+        <div class="col-md-3">
+          <input class="form-control hover-bg" placeholder="Dose">
+        </div>
+        <div class="col-md-3">
+          <input class="form-control hover-bg" placeholder="Instruction">
+        </div>
+        <div class="col-md-3">
+          <input class="form-control hover-bg" placeholder="Duration">
+        </div>
+      `;
+      document.getElementById("medicineList").appendChild(div);
+    }
+  </script>
+
+</body>
+</html>
